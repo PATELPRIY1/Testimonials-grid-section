@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap");
+
+*,
+::after,
+::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --clr-very-light-purple: hsl(260, 100%, 95%);
+  --clr-light-purple: hsl(264, 82%, 80%);
+  --clr-purple: hsl(263, 55%, 52%);
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-very-light-grey: hsl(214, 17%, 92%);
+  --clr-light-grey: hsl(0, 0%, 81%);
+  --clr-grey: hsl(224, 10%, 45%);
+  --clr-dark-grey: hsl(217, 19%, 35%);
+  --clr-dark-blue: hsl(219, 29%, 14%);
+  --clr-black: hsl(0, 0%, 7%);
+
+  --clr-font: "Barlow Semi Condensed", sans-serif;
+  --clr-font-size: 0.813rem;
+}
+
+body {
+  max-width: 26em;
+  font-family: var(--clr-font);
+  font-size: var(--clr-font-size);
+  background: var(--clr-very-light-grey);
+  margin: 2em auto;
+}
+
+img {
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cards {
+  width: 100%;
+  height: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5em;
+  margin: 2em 0;
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6em;
+    color: var(--clr-white);
+    padding: 2.5em;
+    border-radius: 0.84em;
+    box-shadow: 0 0 10px 8px rgba(233, 233, 233, 0.5);
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+
+    .personal-info {
+      display: flex;
+      gap: 1em;
+
+      .info h5 {
+        font-size: calc(1.2 * var(--clr-font-size));
+        font-weight: 500;
+      }
+
+      .info h6 {
+        font-size: calc(1 * var(--clr-font-size));
+        font-weight: 400;
+      }
+    }
+
+    .description {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6em;
+
+      .title {
+        font-size: calc(1.8 * var(--clr-font-size));
+        font-weight: 600;
+      }
+
+      .comment {
+        font-size: calc(1.12 * var(--clr-font-size));
+        font-weight: 400;
+      }
+    }
+
+    &.card-1 {
+      background: var(--clr-purple);
+      background-image: url("/images/bg-pattern-quotation.svg");
+      background-repeat: no-repeat;
+      background-position: top right;
+
+      img {
+        border: 2px solid var(--clr-light-purple);
+      }
+
+      .description {
+        color: var(--clr-very-light-grey);
+      }
+    }
+
+    &.card-2 {
+      background: var(--clr-dark-grey);
+
+      img {
+        border: 2px solid var(--clr-very-light-grey);
+      }
+      h6,
+      .comment {
+        color: var(--clr-very-light-grey);
+      }
+    }
+
+    &.card-3,
+    &.card-5 {
+      background: var(--clr-white);
+      color: var(--clr-black);
+
+      h5,
+      .title {
+        color: var(--clr-dark-grey);
+      }
+
+      h6,
+      .comment {
+        color: var(--clr-dark-grey);
+      }
+    }
+
+    &.card-4 {
+      background: var(--clr-dark-blue);
+      color: var(--clr-light-grey);
+
+      img {
+        border: 2px solid var(--clr-light-purple);
+      }
+    }
+  }
+}
+
+@media (width > 46.25em) {
+  body {
+    max-width: 94em;
+  }
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+      "card1 card1 card2 card5"
+      "card3 card4 card4 card5";
+  }
+
+  .card-1 {
+    grid-area: card1;
+  }
+
+  .card-2 {
+    grid-area: card2;
+  }
+
+  .card-3 {
+    grid-area: card3;
+  }
+
+  .card-4 {
+    grid-area: card4;
+  }
+  .card-5 {
+    grid-area: card5;
+  }
+}
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
